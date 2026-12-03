@@ -25,6 +25,7 @@ public class GameData
     public          float           TimeRemaining     { get; private set; }
     public          float           Completion        { get; private set; }
     public          bool            IsPaused          { get; private set; }
+    public          int             TicksSaved        { get; private set; }
 
     // Constructor
     private GameData(){}
@@ -44,11 +45,14 @@ public class GameData
         TimeRemaining    = 0f;
         Completion       = 0f;
         IsPaused         = false;
+        TicksSaved       = 0;
     }
 
     // Game Tick
     public void GameTick()
     {
+        UpdateTicksSaved();
+
         if (Level == null || IsPaused || !CanPlay())
             return;
 
@@ -92,6 +96,11 @@ public class GameData
             hud.Show(); 
         }
     }
+    public void UpdateTicksSaved()
+    {
+        if (TicksSaved > 0)
+            TicksSaved--;
+    }
 
     // Level
     public void LevelStart(Level newLevel)
@@ -108,6 +117,9 @@ public class GameData
         TutorialIndex    = 0;
         TimeElapsed      = 0f;
         TimeRemaining    = newLevel.TimeSec;
+        Completion       = 0f;
+        IsPaused         = false;
+        TicksSaved       = 0;
     }
     public void LevelStop()
     {
@@ -142,6 +154,16 @@ public class GameData
     public void SetTutorialIndex(int tutorialIndex)
     {
         TutorialIndex = tutorialIndex;
+    }
+
+    // Saved Ticks
+    public bool IsRecentlySaved()
+    {
+        return (TicksSaved > 0);
+    }
+    public void MarkSaved()
+    {
+        TicksSaved = GameConstants.TICKS_SAVED;
     }
 
     // Link
@@ -189,6 +211,7 @@ public class GameData
         writer           .WriteFloat(TimeElapsed  );
         writer           .WriteFloat(TimeRemaining);
         writer           .WriteFloat(Completion   );
+        writer           .WriteInt  (TicksSaved   );
     }
 
     private void Load(IOReader reader)
@@ -207,6 +230,7 @@ public class GameData
         TimeRemaining    = reader.ReadFloat();
         Completion       = reader.ReadFloat();
         IsPaused         = false;
+        TicksSaved       = reader.ReadInt  ();
 
         Link(); // Final post processing
     }
@@ -231,5 +255,6 @@ public class GameData
         DebugFile.Log("TimeRemaining: " + TimeRemaining, indentation);
         DebugFile.Log("Completion:    " + Completion   , indentation);
         DebugFile.Log("IsPaused:      " + IsPaused     , indentation);
+        DebugFile.Log("TicksSaved:    " + TicksSaved   , indentation);
     }
 }

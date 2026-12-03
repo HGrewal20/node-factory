@@ -4,7 +4,10 @@ public class ChangeLog
     /*
     We can share changes here
 
-    Nov 12, 2026 - Matthew
+    Dec 3, 2026 - Matthew
+    - Many changes. See Backlog.cs for details
+    
+    Nov 13, 2026 - Matthew
     - Updated version text
     - Improved Menu Info: Controls Text
     - Improved Menu Info: Layout
@@ -20,6 +23,7 @@ public class ChangeLog
     - Tested save/load in webgl build. It works for the same session, but not for another session.
     - Have a possible fix to this save/load issue which must be applied after each build in Matthew Notes
     - Redesigned the content and levels around a food theme
+    - Added a tutorial system
 
     October 15, 2026 - Matthew
     - MachineProcessor now flushes all nodes when changing recipes

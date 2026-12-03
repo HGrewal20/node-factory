@@ -52,6 +52,15 @@ public class MachineWire : Machine
         connectionOutput.Link(links);
     }
 
+    // Is Full
+    public bool IsFull()
+    {
+        MachineNode nodeInput  = connectionInput .GetNode();    if (nodeInput  == null) return false;
+        MachineNode nodeOutput = connectionOutput.GetNode();    if (nodeOutput == null) return false;
+
+        return nodeInput.IsFull () && nodeOutput.IsFull();
+    }
+
     // IO
     public override void Save(IOWriter writer)
     {

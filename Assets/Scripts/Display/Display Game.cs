@@ -69,7 +69,10 @@ public class DisplayGame : MonoBehaviour
                 }
                 else if (machine is MachineWire wire)
                 {   // Wire
-                    display.Draw(images.GetWire(wire.Direction), x, y);
+                    bool isFull = wire.IsFull();
+
+                    DisplayGridImage image = images.GetWire(wire.Direction, isFull);
+                    display.Draw(image, x, y);
                 }
                 else
                 {   // Machine

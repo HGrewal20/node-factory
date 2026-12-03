@@ -42,14 +42,8 @@ public class HudRecipe : MonoBehaviour, IPointerEnterHandler, IPointerExitHandle
         SetSelected(false);
     }
 
-    private bool isSelected;
-
     public void SetSelected(bool selected)
     {
-        if (isSelected == selected)
-            return;
-        isSelected = selected;
-
         Color      color  = selected ? COLOR_SELECTED : COLOR_NORMAL;
         ColorBlock colors = button.colors;
 

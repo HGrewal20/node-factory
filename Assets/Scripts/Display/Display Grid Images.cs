@@ -22,7 +22,8 @@ public sealed class DisplayGridImages
     private static readonly Color32 ColorGridLine       = new Color32( 42,  65,  78, 255);
     private static readonly Color32 ColorMachine        = new Color32( 85, 110, 135, 255);
     private static readonly Color32 ColorMachineInvalid = new Color32(220,  55,  65, 255);
-    private static readonly Color32 ColorWire           = new Color32( 35, 218, 245, 255);
+    private static readonly Color32 ColorWireEmpty      = new Color32( 63, 245, 132, 255);
+    private static readonly Color32 ColorWireFull       = new Color32( 35, 218, 245, 255);
     private static readonly Color32 ColorNodeEmpty      = new Color32(255, 172,  54, 255);
     private static readonly Color32 ColorNodeFull       = new Color32( 63, 245, 132, 255);
 
@@ -31,10 +32,15 @@ public sealed class DisplayGridImages
     public readonly DisplayGridImage MachineEmpty;
     public readonly DisplayGridImage MachineInvalid;
 
-    // Wires
-    public readonly DisplayGridImage WireUp;
-    public readonly DisplayGridImage WireRight;
-    public readonly DisplayGridImage WireDown;
+    // Wires - Empty
+    public readonly DisplayGridImage WireEmptyUp;
+    public readonly DisplayGridImage WireEmptyRight;
+    public readonly DisplayGridImage WireEmptyDown;
+
+    // Wires - Full
+    public readonly DisplayGridImage WireFullUp;
+    public readonly DisplayGridImage WireFullRight;
+    public readonly DisplayGridImage WireFullDown;
 
     // Empty Nodes
     public readonly DisplayGridImage NodeEmptyUp;
@@ -64,13 +70,21 @@ public sealed class DisplayGridImages
         MachineInvalid = new DisplayGridImage(size);
         MachineInvalid.Clear(ColorMachineInvalid);
 
-        // Wire Arrows
-        WireUp = new DisplayGridImage(size);
-        WireUp.Clear(ColorEmpty);
-        DisplayGridArrow.Draw(WireUp, ColorWire);
+        // Wire Arrows - Empty
+        WireEmptyUp = new DisplayGridImage(size);
+        WireEmptyUp.Clear(ColorEmpty);
+        DisplayGridArrow.Draw(WireEmptyUp, ColorWireEmpty);
 
-        WireRight = WireUp   .Rotate90CW();
-        WireDown  = WireRight.Rotate90CW();
+        WireEmptyRight = WireEmptyUp   .Rotate90CW();
+        WireEmptyDown  = WireEmptyRight.Rotate90CW();
+
+        // Wire Arrows - Full
+        WireFullUp = new DisplayGridImage(size);
+        WireFullUp.Clear(ColorEmpty);
+        DisplayGridArrow.Draw(WireFullUp, ColorWireFull);
+
+        WireFullRight = WireFullUp   .Rotate90CW();
+        WireFullDown  = WireFullRight.Rotate90CW();
 
         // Node Arrows - Empty
         NodeEmptyUp = new DisplayGridImage(size);
@@ -92,15 +106,28 @@ public sealed class DisplayGridImages
     }
 
     // Get Wire Image
-    public DisplayGridImage GetWire(byte direction)
+    public DisplayGridImage GetWire(byte direction, bool isEmpty)
     {
-        switch (direction)
+        if (isEmpty)
         {
-            case MachineConstants.DIRECTION_UP:    return WireUp;
-            case MachineConstants.DIRECTION_RIGHT: return WireRight;
-            case MachineConstants.DIRECTION_DOWN:  return WireDown;
-            default:                                throw new ArgumentOutOfRangeException(nameof(direction), direction, "Invalid wire direction.");
+            switch (direction)
+            {
+                case MachineConstants.DIRECTION_UP:    return WireEmptyUp;
+                case MachineConstants.DIRECTION_RIGHT: return WireEmptyRight;
+                case MachineConstants.DIRECTION_DOWN:  return WireEmptyDown;
+            }
         }
+        else
+        {
+            switch (direction)
+            {
+                case MachineConstants.DIRECTION_UP:    return WireFullUp;
+                case MachineConstants.DIRECTION_RIGHT: return WireFullRight;
+                case MachineConstants.DIRECTION_DOWN:  return WireFullDown;
+            }
+        }
+
+        throw new ArgumentOutOfRangeException(nameof(direction), direction, "Invalid wire direction.");
     }
 
     // Get Node Image

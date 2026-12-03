@@ -34,7 +34,7 @@ public class HudRecipeDetails : MonoBehaviour
         nextLine = 0;
 
         // Lines - Used
-        AddLine (recipe.Name                    , COLOR_NAME    );
+        AddLine (recipe.Name                    , COLOR_HEADER  );
         AddLine ($"Time: {recipe.TimeSecs} sec" , COLOR_NORMAL  );
         AddItems("Inputs" , "-"                 , recipe.inputs );
         AddItems("Outputs", "+"                 , recipe.outputs);

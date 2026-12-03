@@ -1,16 +1,20 @@
 public class Backlog
 {
     /**
-    Matthew - Nov 12, 2026
-    Requirements for Part 5 - ???
+    Matthew - Dec 13, 2026
+    Requirements for Part 5 - Final Build
 
         Category        Future work
         --------        -----------
-        Interface       Small color improvements for menus / huds           -
-        Interface       Different color for full wires                      -
-        Gameplay        Q to select machines                                -
-        Gameplay        Garbage machine as varient of delivery machine      -
-        Other           Check specific requirements                         -
+        Bug             Fix HUD top bar (timer and completion)              - Done Dec 3, 2026 - Matthew
+        Bug             Fix save button remaining highlighted               - Done Dec 3, 2026 - Matthew
+        Bug             Fix inconsistent recipe selection colors            - Done Dec 3, 2026 - Matthew
+        Interface       Use a different color for full wires                - Done Dec 3, 2026 - Matthew
+        Interface       Change recipe title to title color                  - Done Dec 3, 2026 - Matthew
+        Interface       Change machine and delivered text color to blue     - Done Dec 3, 2026 - Matthew
+        Interface       Add feedback when saving                            - Done Dec 3, 2026 - Matthew
+        Interface       Improve level entry descriptions                    - Done Dec 3, 2026 - Matthew
+        Release         Update version to 1.0.0 - Final Build               - Done Dec 3, 2026 - Matthew
 
     Matthew - Nov 6, 2026
     Requirements for Part 4 - Beta
@@ -22,8 +26,6 @@ public class Backlog
         Testing         Test save/load persistence in WebGL build          - Done Nov 12, 2026 - Matthew
         Gameplay	    3 Proper Levels                                    - Done Nov 12, 2026 - Matthew
         Gameplay        Tutorial                                           - Done Nov 13, 2026 - Matthew
-        Reminder        Build, Itch, Package, Submit, Update TODO          - Matthew
-        Reminder        Push to GitHub                                     - Matthew
 
     Matthew - Oct 11, 2026
     Requirements for Part 3 - Alpha

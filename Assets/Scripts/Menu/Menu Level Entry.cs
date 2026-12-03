@@ -21,10 +21,10 @@ public class MenuLevelEntry : MonoBehaviour
         onPlay  = menuController.PlayLevel;
         onReset = menuController.ResetLevel;
 
-        string mapSize = $"{level.mapSize.Width} x {level.mapSize.Height}";
-        string time    = $"{level.TimeSec} + Sec";
+        string mapSize = $"Map {level.mapSize.Width} x {level.mapSize.Height}";
+        string time    = $"{level.TimeSec} Seconds";
 
-        textName.text = $"{level.Index + 1:00} - {level.Name}";
+        textName.text = $"Level {level.Index + 1} - {level.Name}";
         textInfo.text = mapSize + " - " + time;
 
         buttonPlay .onClick.RemoveAllListeners();

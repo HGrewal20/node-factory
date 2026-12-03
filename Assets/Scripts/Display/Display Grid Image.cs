@@ -56,9 +56,6 @@ public sealed class DisplayGridImage
         for (int y = 0; y < Length; y++)
             for (int x = 0; x < Length; x++)
             {
-                // int newX = Length - 1 - y;
-                // int newY = x;
-
                 int newX = y;
                 int newY = Length - 1 - x;
 
