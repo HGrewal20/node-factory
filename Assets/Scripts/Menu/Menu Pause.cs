@@ -6,11 +6,12 @@ using TMPro;
 public class MenuPause : MonoBehaviour
 {
     // Member Variables
-    [SerializeField] private Button   buttonResume;
-    [SerializeField] private Button   buttonSave;
-    [SerializeField] private Button   buttonRestart;
-    [SerializeField] private Button   buttonQuit;
-    [SerializeField] private TMP_Text textSaved;
+    [SerializeField] private MenuController controller;
+    [SerializeField] private Button         buttonResume;
+    [SerializeField] private Button         buttonSave;
+    [SerializeField] private Button         buttonRestart;
+    [SerializeField] private Button         buttonQuit;
+    [SerializeField] private TMP_Text       textSaved;
 
     private void Awake()
     {
@@ -34,6 +35,6 @@ public class MenuPause : MonoBehaviour
     {
         EventSystem.current.SetSelectedGameObject(null);
 
-        GameData.INSTANCE.MarkSaved();
+        controller.Save();
     }
 }

@@ -157,11 +157,11 @@ public class GameData
     }
 
     // Saved Ticks
-    public bool IsRecentlySaved()
+    public  bool IsRecentlySaved()
     {
         return (TicksSaved > 0);
     }
-    public void MarkSaved()
+    private void MarkSaved()
     {
         TicksSaved = GameConstants.TICKS_SAVED;
     }
@@ -212,6 +212,8 @@ public class GameData
         writer           .WriteFloat(TimeRemaining);
         writer           .WriteFloat(Completion   );
         writer           .WriteInt  (TicksSaved   );
+
+        MarkSaved();
     }
 
     private void Load(IOReader reader)

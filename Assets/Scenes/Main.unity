@@ -3017,6 +3017,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8ccd2f6a955bcda4784ee11cd5d76ad7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuPause
+  controller: {fileID: 1104877563}
   buttonResume: {fileID: 737591889}
   buttonSave: {fileID: 291475634}
   buttonRestart: {fileID: 1767204277}
